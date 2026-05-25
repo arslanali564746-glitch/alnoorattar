@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL NOOR ATTAR | Luxury Arabian Fragrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  --gold: #c9a84c;
+  --gold-light: #e4c87a;
+  --text: #f0ede8;
+  --muted: #8a8480;
+  --dark: #060606;
+  --border: rgba(201,168,76,0.14);
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Inter', sans-serif;
+  --ease: all 0.45s cubic-bezier(0.25,1,0.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none;transition:var(--ease)}
+ul{list-style:none}
+img{max-width:100%;height:auto;display:block;object-fit:cover}
+button,input,textarea,select{background:none;border:none;color:inherit;font-family:inherit;outline:none}
+
+/* ===== BG VIDEO ===== */
+#bg-video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0.65;filter:brightness(2.0) contrast(1.2)} 
+.video-veil{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(160deg,rgba(8,8,8,0.40) 0%,rgba(8,8,8,0.55) 100%);z-index:-1;pointer-events:none} 
+
+/* ===== LAYOUT ===== */
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding:0 3.5rem}
+
+/* ===== HEADER ===== */
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(8,8,8,0.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:var(--ease)}
+header.scrolled{background:rgba(4,4,4,0.96)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:82px;transition:var(--ease)}
+header.scrolled .nav-inner{height:64px}
+.logo{cursor:pointer;user-select:none}
+.logo-main{font-family:var(--serif);font-size:1.65rem;font-weight:400;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);line-height:1}
+.logo-sub{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-family:var(--sans);font-weight:300;margin-top:2px}
+nav.links{display:flex;gap:2.4rem;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:500}
+nav.links a{color:var(--muted);cursor:pointer;position:relative;padding-bottom:4px;transition:var(--ease)}
+nav.links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:var(--ease)}
+nav.links a:hover,nav.links a.act{color:var(--gold)}
+nav.links a:hover::after,nav.links a.act::after{width:100%}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:10}
+.ham span{width:24px;height:2px;background:var(--text);display:block;transition:var(--ease)}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;padding-top:110px;min-height:100vh;animation:fadeUp 0.55s ease forwards}
+.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== BTNS ===== */
+.btn-g{display:inline-flex;align-items:center;gap:0.5rem;padding:0.95rem 2.4rem;background:var(--gold);color:#060606;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:var(--ease);border:1px solid var(--gold)}
+.btn-g:hover{background:transparent;color:var(--gold)}
+.btn-o{display:inline-flex;align-items:center;gap:0.5rem;padding:0.95rem 2.4rem;background:transparent;color:var(--text);font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:var(--ease);border:1px solid rgba(255,255,255,0.18)}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== SECTION LABELS ===== */
+.eyebrow{font-size:0.68rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.8rem}
+.sec-title{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;text-transform:uppercase;letter-spacing:0.07em}
+.gold-line{width:55px;height:1px;background:var(--gold);margin:1.4rem 0}
+
+/* ===== HOME ===== */
+.hero{min-height:calc(100vh - 110px);display:flex;align-items:center;padding:4rem 0}
+.hero-txt{max-width:680px}
+.hero-eye{font-size:0.7rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-h1{font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,5.2rem);font-weight:300;line-height:1.05;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:1.8rem}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-p{color:var(--muted);font-weight:300;font-size:1rem;max-width:500px;margin-bottom:2.4rem;line-height:1.9}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* Featured strip */
+.feat-sec{padding:6rem 0;border-top:1px solid var(--border)}
+.sec-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.8rem}
+.view-all{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:3px;cursor:pointer;transition:var(--ease)}
+.view-all:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
+
+/* Product card */
+.p-card{cursor:pointer;transition:var(--ease)}
+.p-img-wrap{position:relative;overflow:hidden;background:var(--bg2);aspect-ratio:3/4;margin-bottom:1.1rem}
+.p-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s ease}
+.p-card:hover .p-img-wrap img{transform:scale(1.06)}
+.p-badge{position:absolute;top:11px;left:11px;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;background:var(--gold);color:#060606;padding:4px 9px;font-weight:700}
+.p-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--ease)}
+.p-card:hover .p-overlay{opacity:1}
+.p-ovr-btn{background:var(--gold);color:#060606;font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:0.75rem 1.7rem;transform:translateY(8px);transition:var(--ease)}
+.p-card:hover .p-ovr-btn{transform:translateY(0)}
+.p-meta{padding:0 0.2rem}
+.p-cat{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.35rem}
+.p-name{font-family:var(--serif);font-size:1.08rem;font-weight:400;margin-bottom:0.35rem}
+.p-price{font-size:0.85rem;color:var(--muted)}
+
+/* Legacy strip home */
+.leg-strip{padding:7rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.leg-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.leg-img{position:relative}
+.leg-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.leg-img::before{content:'';position:absolute;top:-14px;left:-14px;right:14px;bottom:14px;border:1px solid var(--gold);opacity:0.25;z-index:-1}
+.leg-cnt p{color:var(--muted);font-weight:300;line-height:1.9;margin-bottom:1.4rem}
+.leg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2.2rem 0;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat-num{font-family:var(--serif);font-size:2.4rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:0.3rem}
+.stat-lbl{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+
+/* ===== CATALOG PAGE ===== */
+.cat-hdr{padding:3.5rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+.shop-lay{display:grid;grid-template-columns:210px 1fr;gap:3.5rem;padding-bottom:6rem}
+.filter-grp{margin-bottom:2.5rem}
+.filter-ttl{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border)}
+.fi{font-size:0.78rem;color:var(--muted);padding:0.5rem 0;cursor:pointer;display:flex;justify-content:space-between;transition:var(--ease)}
+.fi:hover,.fi.on{color:var(--text);padding-left:4px}
+.fi.on{color:var(--gold)}
+.fi-cnt{font-size:0.68rem;color:rgba(255,255,255,0.22)}
+.cat-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;padding-bottom:1rem;border-bottom:1px solid var(--border);font-size:0.8rem;color:var(--muted)}
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 1.8rem}
+
+/* ===== PRODUCT DETAIL ===== */
+.back-btn{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);cursor:pointer;margin-bottom:2rem;transition:var(--ease)}
+.back-btn:hover{color:var(--gold)}
+.det-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start;padding-bottom:6rem}
+.det-gal{position:sticky;top:110px}
+.det-main-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--bg2)}
+.det-info{}
+.det-tag{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.7rem}
+.det-name{font-family:var(--serif);font-size:clamp(2rem,4vw,2.9rem);font-weight:300;text-transform:uppercase;line-height:1.08;margin-bottom:0.9rem}
+.det-price{font-size:1.3rem;color:var(--gold);font-weight:500;margin-bottom:1.6rem}
+.det-desc{color:var(--muted);font-weight:300;line-height:1.85;margin-bottom:2rem;font-size:0.91rem}
+.specs{border-top:1px solid var(--border);margin-bottom:2rem}
+.spec-r{display:flex;padding:0.72rem 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.82rem}
+.spec-l{width:125px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-size:0.7rem;flex-shrink:0}
+.spec-v{color:var(--text)}
+
+/* ML selector */
+.ml-wrap{margin:2rem 0}
+.ml-lbl{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted);margin-bottom:0.9rem}
+.ml-opts{display:flex;gap:0.65rem;flex-wrap:wrap}
+.ml-btn{border:1px solid rgba(255,255,255,0.12);padding:0.65rem 1.1rem;cursor:pointer;transition:var(--ease);text-align:center;min-width:70px}
+.ml-btn:hover{border-color:var(--gold);color:var(--gold)}
+.ml-btn.on{background:var(--gold);color:#060606;border-color:var(--gold)}
+.ml-sz{font-size:0.78rem;font-weight:700;line-height:1}
+.ml-pr{font-size:0.62rem;opacity:0.75;margin-top:2px}
+.buy-zone{margin-top:2.5rem}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:0.8rem;width:100%;padding:1.15rem;background:#25d366;color:#fff;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:var(--ease);border:none;border-radius:2px}
+.wa-btn:hover{background:#1fba5c;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,0.22)}
+
+/* ===== LEGACY PAGE ===== */
+.pg-hero{min-height:44vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 0;border-bottom:1px solid var(--border);margin-bottom:5rem}
+.pg-hero h1{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:300;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem}
+.pg-hero p{color:var(--muted);max-width:540px;margin:0 auto;font-weight:300}
+.manifesto{max-width:800px;margin:0 auto 6rem;text-align:center}
+.manifesto h2{font-family:var(--serif);font-size:2.1rem;font-weight:300;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:1.2rem}
+.manifesto p{color:var(--muted);font-weight:300;line-height:1.9;margin-bottom:1.5rem}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-bottom:6rem}
+.val{padding:2rem;border:1px solid var(--border);transition:var(--ease)}
+.val:hover{border-color:var(--gold)}
+.val h3{font-family:var(--serif);font-size:1.15rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.9rem;color:var(--gold);font-weight:400}
+.val p{color:var(--muted);font-size:0.86rem;font-weight:300;line-height:1.8}
+
+/* ===== CONTACT PAGE ===== */
+.con-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;padding-bottom:6rem}
+.con-info h1{font-family:var(--serif);font-size:2.8rem;font-weight:300;text-transform:uppercase;margin-bottom:1.4rem;line-height:1.1}
+.con-info>p{color:var(--muted);font-weight:300;margin-bottom:2.5rem;line-height:1.8}
+.con-det{margin-bottom:1.8rem}
+.con-det h3{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.45rem}
+.con-det p{font-family:var(--serif);font-size:1.2rem;color:var(--text)}
+.con-form{background:var(--bg2);padding:3.2rem;border:1px solid var(--border)}
+.con-form h2{font-family:var(--serif);font-size:1.7rem;font-weight:300;text-transform:uppercase;margin-bottom:0.5rem;color:var(--gold)}
+.con-form .sub{color:var(--muted);font-size:0.82rem;margin-bottom:2rem;font-weight:300}
+.fg{margin-bottom:1.5rem}
+.fg label{display:block;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.55rem}
+.fg input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);padding:0.88rem 1rem;font-size:0.88rem;transition:var(--ease)}
+.fg input:focus{border-color:var(--gold);background:rgba(201,168,76,0.04)}
+.fg input::placeholder{color:var(--muted);font-size:0.83rem}
+.con-btn{width:100%;padding:1.1rem;background:var(--gold);color:#060606;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:var(--ease);display:flex;align-items:center;justify-content:center;gap:0.65rem;border:none}
+.con-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:5rem 0 2.5rem}
+.foot-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+.foot-brand-nm{font-family:var(--serif);font-size:1.5rem;letter-spacing:0.25em;color:var(--gold);margin-bottom:1rem}
+.foot-brand>p{color:var(--muted);font-size:0.82rem;font-weight:300;max-width:270px;line-height:1.8}
+.foot-col h4{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text);margin-bottom:1.4rem;font-weight:500}
+.foot-col ul{display:flex;flex-direction:column;gap:0.7rem}
+.foot-col a{font-size:0.8rem;color:var(--muted);cursor:pointer}
+.foot-col a:hover{color:var(--gold);padding-left:4px}
+.foot-col.active a{color:var(--gold)}
+.foot-btm{border-top:1px solid rgba(255,255,255,0.05);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:0.73rem;color:var(--muted)}
+
+/* ===== WA FLOAT ===== */
+.wa-float{position:fixed;bottom:26px;right:26px;width:56px;height:56px;background:#25d366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9999;box-shadow:0 4px 20px rgba(37,211,102,0.35);transition:var(--ease)}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,0.5)}
+.wa-float svg{width:30px;height:30px;fill:currentColor}
+
+/* ===== MOBILE NAV ===== */
+@media(max-width:768px){
+  .wrap{padding:0 1.2rem}
+  .ham{display:flex}
+  nav.links{position:absolute;top:100%;left:0;width:100%;background:rgba(6,6,6,0.98);backdrop-filter:blur(20px);flex-direction:column;gap:0;padding:0;max-height:0;overflow:hidden;transition:max-height 0.4s ease;border-bottom:0 solid var(--border)}
+  nav.links.open{max-height:350px;border-bottom:1px solid var(--border)}
+  nav.links a{display:block;padding:0.9rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.04)}
+  nav.links a::after{display:none}
+  .p-grid{grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .leg-grid{grid-template-columns:1fr;gap:3rem}
+  .leg-img::before{display:none}
+  .vals{grid-template-columns:1fr;gap:1.5rem}
+  .det-wrap{grid-template-columns:1fr;gap:2rem}
+  .det-gal{position:relative;top:0}
+  .con-grid{grid-template-columns:1fr;gap:2.5rem}
+  .con-form{padding:2rem 1.4rem}
+  .shop-lay{grid-template-columns:1fr}
+  .sidebar-wrap{display:flex;gap:1.5rem;flex-wrap:wrap}
+  .filter-grp{margin-bottom:1rem;min-width:130px}
+  .c-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .hero-h1{font-size:2.6rem}
+  .foot-g{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:480px){
+  .p-grid{grid-template-columns:1fr 1fr;gap:0.9rem}
+  .c-grid{grid-template-columns:1fr 1fr;gap:0.9rem}
+  .hero-btns{flex-direction:column}
+  .btn-g,.btn-o{justify-content:center;text-align:center}
+  .ml-opts{gap:0.45rem}
+  .ml-btn{min-width:60px;padding:0.55rem 0.8rem}
+  .foot-g{grid-template-columns:1fr;gap:2rem}
+  .det-name{font-size:1.7rem}
+  .leg-stats{grid-template-columns:repeat(3,1fr);gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<video id="bg-video" autoplay muted loop playsinline contenteditable="false">
+  <source src="1234.mp4" type="video/mp4">
+</video>
+<div class="video-veil"></div>
+
+<header id="hdr">
+  <div class="wrap nav-inner">
+    <div class="logo" onclick="nav('home')">
+      <div class="logo-main">AL NOOR</div>
+      <div class="logo-sub">Luxury Attar House</div>
+    </div>
+    <nav class="links" id="nav-links">
+      <a class="nl act" data-p="home"    onclick="nav('home')">Home</a>
+      <a class="nl"     data-p="catalog" onclick="nav('catalog')">Catalog</a>
+      <a class="nl"     data-p="legacy"  onclick="nav('legacy')">Our Legacy</a>
+      <a class="nl"     data-p="contact" onclick="nav('contact')">Contact</a>
+    </nav>
+    <div class="ham" id="ham" onclick="toggleHam()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<div id="page-home" class="page on">
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="hero-txt">
+        <p class="hero-eye">Est. 2020 · Pure Arabian Essence</p>
+        <h1 class="hero-h1">Where <em>Fragrance</em><br>Becomes<br>Identity</h1>
+        <p class="hero-p">Handcrafted attars distilled from the finest raw materials — Taif roses, Cambodian oud, and rare organic musks. Every drop carries centuries of olfactory heritage.</p>
+        <div class="hero-btns">
+          <button class="btn-g" onclick="nav('catalog')">Explore Collection</button>
+          <button class="btn-o" onclick="nav('legacy')">Our Heritage</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-sec">
+      <div class="sec-hdr">
+        <div>
+          <span class="eyebrow">Signature Fragrances</span>
+          <h2 class="sec-title">Featured Attars</h2>
+        </div>
+        <span class="view-all" onclick="nav('catalog')">View Full Catalog →</span>
+      </div>
+      <div class="p-grid" id="home-feat"></div>
+    </section>
+
+    <section class="leg-strip">
+      <div class="leg-grid">
+        <div class="leg-img">
+          <img src="https://i.pinimg.com/1200x/a1/dd/f9/a1ddf9fcfe198714dd34af93e8fe6165.jpg" alt="Heritage Attar">
+        </div>
+        <div class="leg-cnt">
+          <span class="eyebrow">Our Story</span>
+          <h2 class="sec-title" style="margin-bottom:1.1rem">A Legacy of<br>Pure Scent</h2>
+          <div class="gold-line"></div>
+          <p>For generations, the art of attar making has been a sacred craft in our family. We source only the purest raw materials — hand-picked roses from Taif, aged Cambodian oud wood, and carefully extracted musks from the finest premium origins.</p>
+          <p>Every bottle that leaves our house carries the weight of tradition and the promise of an unforgettable olfactory journey. We believe fragrance is the most intimate form of self-expression.</p>
+          <div class="leg-stats">
+            <div><div class="stat-num">50+</div><div class="stat-lbl">Unique Blends</div></div>
+            <div><div class="stat-num">15+</div><div class="stat-lbl">Years of Craft</div></div>
+            <div><div class="stat-num">100%</div><div class="stat-lbl">Pure &amp; Natural</div></div>
+          </div>
+          <button class="btn-o" onclick="nav('legacy')">Read Our Full Story</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-sec" style="border-top:none;padding-top:4rem">
+      <div class="sec-hdr">
+        <div>
+          <span class="eyebrow">Best Sellers</span>
+          <h2 class="sec-title">Most Loved</h2>
+        </div>
+        <span class="view-all" onclick="nav('catalog')">Full Catalog →</span>
+      </div>
+      <div class="p-grid" id="home-best"></div>
+    </section>
+
+  </div>
+</div>
+
+<div id="page-catalog" class="page">
+  <div class="wrap">
+    <div class="cat-hdr">
+      <span class="eyebrow">Our Collection</span>
+      <h1 class="sec-title" style="font-size:clamp(2rem,4vw,3rem)">The Complete Catalog</h1>
+    </div>
+    <div class="shop-lay">
+      <aside id="sidebar-wrap">
+        <div class="sidebar-wrap">
+          <div class="filter-grp">
+            <div class="filter-ttl">Category</div>
+            <ul id="cat-fil">
+              <li class="fi on" data-cat="all">All Attars <span class="fi-cnt">(9)</span></li>
+              <li class="fi" data-cat="Oud">Pure Oud <span class="fi-cnt">(3)</span></li>
+              <li class="fi" data-cat="Floral">Floral <span class="fi-cnt">(3)</span></li>
+              <li class="fi" data-cat="Musk">Musk &amp; Amber <span class="fi-cnt">(3)</span></li>
+            </ul>
+          </div>
+          <div class="filter-grp">
+            <div class="filter-ttl">Sort By</div>
+            <ul id="sort-fil">
+              <li class="fi on" data-sort="def">Featured</li>
+              <li class="fi" data-sort="low">Price: Low → High</li>
+              <li class="fi" data-sort="high">Price: High → Low</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <div>
+        <div class="cat-bar">
+          <span id="cat-count">Showing 9 fragrances</span>
+        </div>
+        <div class="c-grid" id="c-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-detail" class="page">
+  <div class="wrap">
+    <div class="back-btn" onclick="nav('catalog')">← Back to Collection</div>
+    <div id="det-target"></div>
+  </div>
+</div>
+
+<div id="page-legacy" class="page">
+  <div class="pg-hero">
+    <div class="wrap">
+      <span class="eyebrow">Heritage &amp; Craft</span>
+      <h1>The Art of Attar</h1>
+      <p>A timeless tradition of pure fragrance, carried forward with devotion and devotion.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="manifesto">
+      <span class="eyebrow">Our Philosophy</span>
+      <h2>Born from Devotion,<br>Refined by Time</h2>
+      <div class="gold-line" style="margin:1.3rem auto"></div>
+      <p>AL NOOR ATTAR was founded on a singular devotion: to preserve and share the ancient art of Arabian perfumery. Long before modern chemistry altered the fragrance industry, master attarwale would spend decades mastering the slow distillation of flowers, woods, and resins into pure concentrated essence.</p>
+      <p>We are the custodians of that tradition. Our master perfumer has spent over 15 years studying the olfactory traditions of Arabia, Pakistan, and Persia — learning which soils yield the most fragrant flowers, which forests carry the most precious oud, and which musks possess the divine quality that elevates a scent into an experience.</p>
+    </section>
+
+    <div class="sec-hdr" style="margin-bottom:2rem">
+      <h2 class="sec-title">Our Pillars</h2>
+    </div>
+    <div class="vals" style="margin-bottom:6rem">
+      <div class="val">
+        <h3>01 / Pure Sourcing</h3>
+        <p>We source directly from the most renowned regions: Taif roses, Cambodian Oud (Agarwood), premium local sandalwood, and Yemeni amber. Every ingredient is verified for authenticity and purity before entering our process.</p>
+      </div>
+      <div class="val">
+        <h3>02 / Traditional Distillation</h3>
+        <p>Our attars are created using deg-bhapka distillation — an ancient hydro-distillation method that preserves every delicate aromatic molecule. No shortcuts, no synthetic dilutions, no compromises.</p>
+      </div>
+      <div class="val">
+        <h3>03 / Long Maturation</h3>
+        <p>Premium attars are aged in sealed copper vessels for months — some for years — allowing the fragrance to develop the depth, complexity, and rich sillage that our clients have come to cherish.</p>
+      </div>
+    </div>
+
+    <section class="leg-strip" style="border-top:1px solid var(--border);padding-top:5rem">
+      <div class="leg-grid">
+        <div class="leg-cnt">
+          <span class="eyebrow">The Craft</span>
+          <h2 class="sec-title" style="margin-bottom:1.1rem">From Petal<br>to Precious Bottle</h2>
+          <div class="gold-line"></div>
+          <p>It takes 10,000 kilograms of Damask rose petals to produce just one kilogram of pure rose attar. This extraordinary ratio is why true rose attar remains one of the most precious substances on Earth.</p>
+          <p>Our process maintains the integrity of each raw material. The result is a living fragrance — one that evolves on the skin over hours, revealing different facets of its complex character.</p>
+          <div class="leg-stats">
+            <div><div class="stat-num">10K</div><div class="stat-lbl">Kg petals per kg</div></div>
+            <div><div class="stat-num">48h</div><div class="stat-lbl">Distillation time</div></div>
+            <div><div class="stat-num">0%</div><div class="stat-lbl">Synthetic additives</div></div>
+          </div>
+          <button class="btn-g" onclick="nav('catalog')">Explore Our Attars</button>
+        </div>
+        <div class="leg-img">
+          <img src="https://i.pinimg.com/1200x/8e/47/1a/8e471ab186493b3a14f1ff01b08e4da3.jpg" alt="Craft">
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="page-contact" class="page">
+  <div class="wrap">
+    <div class="cat-hdr">
+      <span class="eyebrow">Get In Touch</span>
+      <h1 class="sec-title" style="font-size:clamp(2rem,4vw,3rem)">Connect With Us</h1>
+    </div>
+    <div class="con-grid">
+      <div class="con-info">
+        <p>Have a question about a specific fragrance, want to place a custom order, or need help choosing the right attar? We are always here to guide you on your scent journey.</p>
+        <div class="con-det">
+          <h3>WhatsApp</h3>
+          <p>+92 305 653 7766</p>
+        </div>
+        <div class="con-det">
+          <h3>Location</h3>
+          <p>Kasur, Punjab, Pakistan</p>
+        </div>
+        <div class="con-det">
+          <h3>Hours</h3>
+          <p>9:00 AM — 10:00 PM Daily</p>
+        </div>
+        <a href="https://wa.me/923056537766" target="_blank" class="btn-g" style="margin-top:1.2rem">
+          <svg viewBox="0 0 448 512" style="width:16px;height:16px;fill:currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="con-form">
+        <h2>Send Inquiry</h2>
+        <p class="sub">Fill in your details and click Connect — your message will open instantly in WhatsApp.</p>
+        <div class="fg">
+          <label for="c-name">Your Full Name *</label>
+          <input type="text" id="c-name" placeholder="Enter your name">
+        </div>
+        <div class="fg">
+          <label for="c-phone">Phone Number *</label>
+          <input type="tel" id="c-phone" placeholder="e.g. 03XX XXXXXXX">
+        </div>
+        <button class="con-btn" onclick="sendContact()">
+          <svg viewBox="0 0 448 512" style="width:17px;height:17px;fill:currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+          Connect on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-g">
+      <div class="foot-brand">
+        <div class="foot-brand-nm">AL NOOR ATTAR</div>
+        <p>Pure Arabian fragrances crafted with devotion. Sourced from the finest origins, distilled with ancient technique, bottled with love.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a onclick="nav('home')">Home</a></li>
+          <li><a onclick="nav('catalog')">Catalog</a></li>
+          <li><a onclick="nav('legacy')">Our Legacy</a></li>
+          <li><a onclick="nav('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Collection</h4>
+        <ul>
+          <li><a onclick="nav('catalog')">Pure Oud</a></li>
+          <li><a onclick="nav('catalog')">Floral Attars</a></li>
+          <li><a onclick="nav('catalog')">Musk &amp; Amber</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/923056537766" target="_blank">+92 305 653 7766</a></li>
+          <li><a>Kasur, Punjab, Pakistan</a></li>
+          <li><a>9 AM — 10 PM Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span>&copy; 2025 Al Noor Attar House. All rights reserved.</span>
+      <span>Crafted for Pure Fragrance Lovers</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923056537766" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+</a>
+
+<script>
+// =========== DATA ===========
+const WA = '923056537766';
+
+const PRODS = [
+  {
+    id:'p1', name:'Oud Al Maliki', tag:'The Royal Essence', cat:'Oud',
+    img:'https://i.pinimg.com/736x/d2/1f/f1/d21ff13f9f5c2ceb835435e3cb93f39a.jpg',
+    desc:'A regal blend of aged Cambodian Oud with subtle hints of warm amber and soft white musk. This commanding royal fragrance leaves a trail of deep, hypnotic opulence that lingers for hours upon hours.',
+    origin:'Cambodia & Middle East', long:'10–14 Hours', sil:'Strong',
+    ml:{'3ml':700,'6ml':1200,'12ml':2200,'30ml':4500,'50ml':6800}
+  },
+  {
+    id:'p2', name:'Rose Noir de Taif', tag:'Whisper of Taif', cat:'Floral',
+    img:'https://i.pinimg.com/736x/1d/df/aa/1ddfaa1574ee835cf4da3872196b0ab9.jpg',
+    desc:'Hand-distilled from the legendary Damask roses of Taif, harvested at the peak of dawn. A rich, velvety floral with depths of honey and warm spice — the queen of all attars.',
+    origin:'Taif, Saudi Arabia', long:'8–12 Hours', sil:'Moderate–Strong',
+    ml:{'3ml':1100,'6ml':1900,'12ml':3500,'30ml':7000,'50ml':10500}
+  },
+  {
+    id:'p3', name:'Amber Musk Elite', tag:'Warm Oriental Soul', cat:'Musk',
+    img:'https://i.pinimg.com/1200x/c1/f6/f1/c1f6f1f5e9aa35bad9c12e8506ba5965.jpg',
+    desc:'A deeply comforting blend of golden amber resins, soft premium musk, and warm vanilla base notes. Timeless, reassuring, and universally beloved by all who encounter it.',
+    origin:'Yemen & Pakistan', long:'8–10 Hours', sil:'Moderate',
+    ml:{'3ml':550,'6ml':950,'12ml':1700,'30ml':3500,'50ml':5200}
+  },
+  {
+    id:'p4', name:'Sandalwood Royale', tag:'Sacred Premium Wood', cat:'Musk',
+    img:'https://i.pinimg.com/736x/bc/62/2d/bc622d0622c750c4c62082b9cabb5a90.jpg',
+    desc:'Sourced from our finest local sandalwood extractions, this attar is creamy, milky, and deeply meditative. A fragrance for those who seek inner peace and quiet luxury.',
+    origin:'Pakistan Heritage', long:'12–16 Hours', sil:'Soft–Moderate',
+    ml:{'3ml':1300,'6ml':2200,'12ml':4200,'30ml':8500,'50ml':12500}
+  },
+  {
+    id:'p5', name:'Jasmine Al Arabi', tag:'Night-Blooming Pure', cat:'Floral',
+    img:'https://i.pinimg.com/736x/e9/0b/43/e90b43fc46567071dadbca0da41acc9d.jpg',
+    desc:'Captured at midnight when jasmine reaches its absolute peak fragrance intensity, this pure attar is intensely floral, slightly green, and irresistibly enchanting.',
+    origin:'Egypt & Pakistan', long:'8–12 Hours', sil:'Strong',
+    ml:{'3ml':780,'6ml':1350,'12ml':2500,'30ml':5000,'50ml':7500}
+  },
+  {
+    id:'p6', name:'Khas Al Musk', tag:'The Golden Musk', cat:'Musk',
+    img:'https://i.pinimg.com/736x/a8/dd/dc/a8dddc214afd7e882ea878ecc5a02ced.jpg',
+    desc:'A luxuriously smooth and refined musk attar with notes of clean skin, warm woods, and a whisper of soft florals. Skin-intimate, endlessly elegant, and effortlessly captivating.',
+    origin:'Arabia & Pakistan', long:'8–12 Hours', sil:'Intimate–Moderate',
+    ml:{'3ml':1000,'6ml':1750,'12ml':3200,'30ml':6500,'50ml':9800}
+  },
+  {
+    id:'p7', name:'Black Oud Intense', tag:'Darkness & Depth', cat:'Oud',
+    img:'https://i.pinimg.com/1200x/a1/dd/f9/a1ddf9fcfe198714dd34af93e8fe6165.jpg',
+    desc:'The darkest, most complex oud attar in our collection. A symphony of smoky agarwood, leather, dark resins, and aged patchouli. A bold statement for the most discerning noses.',
+    origin:'Local Extraction & Cambodia', long:'14–20 Hours', sil:'Enormous',
+    ml:{'3ml':1400,'6ml':2400,'12ml':4500,'30ml':9000,'50ml':13500}
+  },
+  {
+    id:'p8', name:'Vanilla Musk Pure', tag:'Sweet Serenity', cat:'Floral',
+    img:'https://i.pinimg.com/1200x/8e/47/1a/8e471ab186493b3a14f1ff01b08e4da3.jpg',
+    desc:'A soft, comforting attar blending pure vanilla absolute with powdery clean musks and a gentle jasmine heart. Utterly soothing and universally wearable — perfect for everyday elegance.',
+    origin:'Madagascar & Pakistan', long:'6–8 Hours', sil:'Soft–Moderate',
+    ml:{'3ml':470,'6ml':810,'12ml':1500,'30ml':3000,'50ml':4500}
+  },
+  {
+    id:'p9', name:'Royal Khas Oud', tag:'The Crown Jewel', cat:'Oud',
+    img:'https://i.pinimg.com/736x/4c/80/d0/4c80d00062b08b35970621aa1dbade6c.jpg',
+    desc:'The pinnacle of our collection. An extraordinary marriage of vintage pure oud, aged Taif rose, and the rarest natural musks — matured for two full years in sealed copper vessels. A transcendent experience.',
+    origin:'Pure Oud, Taif & Yemen', long:'20+ Hours', sil:'Legendary',
+    ml:{'3ml':1600,'6ml':2800,'12ml':5000,'30ml':10000,'50ml':15000}
+  }
+];
+
+// =========== STATE ===========
+let curProd = null;
+let selMl = '30ml';
+
+// =========== NAV ===========
+function nav(page, pid, pushState = true) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nl').forEach(a => {
+    a.classList.remove('act');
+    if(a.getAttribute('data-p') === page) a.classList.add('act');
+  });
+  document.getElementById('nav-links').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+
+  if(page === 'detail' && pid) {
+    curProd = pid;
+    selMl = '30ml';
+    document.getElementById('page-detail').classList.add('on');
+    renderDetail(pid);
+    
+    // History update for Product Detail Page
+    if (pushState) {
+      history.pushState({ page: 'detail', pid: pid }, "", `?page=detail&id=${pid}`);
+    }
+  } else {
+    const el = document.getElementById('page-' + page);
+    if(el) el.classList.add('on');
+    
+    // History update for main pages
+    if (pushState) {
+      history.pushState({ page: page, pid: null }, "", `?page=${page}`);
+    }
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Browser ke Back aur Forward buttons ko handle karne ke liye popstate event listener
+window.addEventListener('popstate', function(e) {
+  if (e.state && e.state.page) {
+    // pushState parameter ko false rakh kar navigate karenge taake infinite loops na banein
+    nav(e.state.page, e.state.pid, false);
+  } else {
+    // Default fallback state ke liye Home par le jayein
+    nav('home', null, false);
+  }
+});
+
+// =========== HAMBURGER ===========
+function toggleHam() {
+  const nl = document.getElementById('nav-links');
+  const hm = document.getElementById('ham');
+  nl.classList.toggle('open');
+  hm.classList.toggle('open');
+}
+
+// =========== PRODUCT CARD ===========
+function pCard(p) {
+  const lowestPr = Math.min(...Object.values(p.ml));
+  return `
+    <div class="p-card" onclick="nav('detail','${p.id}')">
+      <div class="p-img-wrap">
+        <span class="p-badge">${p.cat}</span>
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="p-overlay"><div class="p-ovr-btn">View Details</div></div>
+      </div>
+      <div class="p-meta">
+        <div class="p-cat">${p.tag}</div>
+        <h3 class="p-name">${p.name}</h3>
+        <div class="p-price">From Rs. ${lowestPr.toLocaleString()}</div>
+      </div>
+    </div>`;
+}
+
+// =========== RENDER DETAIL ===========
+function renderDetail(id) {
+  const p = PRODS.find(x => x.id === id);
+  if(!p) return;
+  selMl = '30ml';
+
+  const mlHTML = Object.entries(p.ml).map(([ml, pr]) => `
+    <div class="ml-btn ${ml==='30ml'?'on':''}" data-ml="${ml}" data-pr="${pr}" onclick="pickMl(this,'${p.id}')">
+      <div class="ml-sz">${ml}</div>
+      <div class="ml-pr">Rs. ${pr.toLocaleString()}</div>
+    </div>`).join('');
+
+  document.getElementById('det-target').innerHTML = `
+    <div class="det-wrap">
+      <div class="det-gal">
+        <img class="det-main-img" src="${p.img}" alt="${p.name}">
+      </div>
+      <div class="det-info">
+        <span class="det-tag">${p.tag}</span>
+        <h1 class="det-name">${p.name}</h1>
+        <div class="det-price" id="det-pr">
+          Rs. ${p.ml['30ml'].toLocaleString()}
+          <span style="font-size:0.72rem;color:var(--muted);font-weight:300"> (30ml)</span>
+        </div>
+        <p class="det-desc">${p.desc}</p>
+        <div class="specs">
+          <div class="spec-r"><span class="spec-l">Origin</span><span class="spec-v">${p.origin}</span></div>
+          <div class="spec-r"><span class="spec-l">Longevity</span><span class="spec-v">${p.long}</span></div>
+          <div class="spec-r"><span class="spec-l">Sillage</span><span class="spec-v">${p.sil}</span></div>
+          <div class="spec-r"><span class="spec-l">Category</span><span class="spec-v">${p.cat}</span></div>
+        </div>
+        <div class="ml-wrap">
+          <div class="ml-lbl">Select Quantity (ml)</div>
+          <div class="ml-opts" id="ml-opts">${mlHTML}</div>
+        </div>
+        <div class="buy-zone">
+          <button class="wa-btn" onclick="orderWA('${p.id}')">
+            <svg viewBox="0 0 448 512" style="width:20px;height:20px;fill:currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+            Order Now on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function pickMl(btn, pid) {
+  document.querySelectorAll('#ml-opts .ml-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  selMl = btn.getAttribute('data-ml');
+  const pr = btn.getAttribute('data-pr');
+  document.getElementById('det-pr').innerHTML =
+    `Rs. ${parseInt(pr).toLocaleString()} <span style="font-size:0.72rem;color:var(--muted);font-weight:300"> (${selMl})</span>`;
+}
+
+function orderWA(id) {
+  const p = PRODS.find(x => x.id === id);
+  if(!p) return;
+  const ml = selMl || '30ml';
+  const pr = p.ml[ml];
+  const msg = encodeURIComponent(
+`Assalam o Alaikum AL NOOR ATTAR! 🌿
+
+*Order Details:*
+Attar Name: ${p.name}
+Quantity: ${ml}
+Price: Rs. ${pr.toLocaleString()}
+
+Kindly confirm availability. JazakAllah Khair!`);
+  window.open(`https://wa.me/${WA}?text=${msg}`, '_blank');
+}
+
+// =========== CATALOG ===========
+function renderCat(items) {
+  const g = document.getElementById('c-grid');
+  const c = document.getElementById('cat-count');
+  if(!g) return;
+  g.innerHTML = items.map(pCard).join('');
+  if(c) c.textContent = `Showing ${items.length} fragrance${items.length!==1?'s':''}`;
+}
+
+function applyFilters() {
+  const ac = document.querySelector('#cat-fil .fi.on');
+  const as = document.querySelector('#sort-fil .fi.on');
+  const cat = ac ? ac.getAttribute('data-cat') : 'all';
+  const srt = as ? as.getAttribute('data-sort') : 'def';
+  let items = [...PRODS];
+  if(cat !== 'all') items = items.filter(p => p.cat === cat);
+  if(srt === 'low') items.sort((a,b) => a.ml['30ml'] - b.ml['30ml']);
+  else if(srt === 'high') items.sort((a,b) => b.ml['30ml'] - a.ml['30ml']);
+  renderCat(items);
+}
+
+document.querySelectorAll('#cat-fil .fi').forEach(fi => {
+  fi.addEventListener('click', function() {
+    document.querySelectorAll('#cat-fil .fi').forEach(x => x.classList.remove('on'));
+    this.classList.add('on');
+    applyFilters();
+  });
+});
+document.querySelectorAll('#sort-fil .fi').forEach(fi => {
+  fi.addEventListener('click', function() {
+    document.querySelectorAll('#sort-fil .fi').forEach(x => x.classList.remove('on'));
+    this.classList.add('on');
+    applyFilters();
+  });
+});
+
+// =========== CONTACT ===========
+function sendContact() {
+  const name = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  if(!name || !phone) {
+    alert('Please enter your name and phone number.');
+    return;
+  }
+  const msg = encodeURIComponent(
+`Assalam o Alaikum! 🌿
+
+My name is ${name} and my number is ${phone}.
+
+I want to buy something from AL NOOR ATTAR. Please guide me with your available fragrances and pricing. JazakAllah Khair! 🌸`);
+  window.open(`https://wa.me/${WA}?text=${msg}`, '_blank');
+}
+
+// =========== SCROLL HEADER ===========
+window.addEventListener('scroll', () => {
+  const hdr = document.getElementById('hdr');
+  if(window.scrollY > 40) hdr.classList.add('scrolled');
+  else hdr.classList.remove('scrolled');
+}, {passive:true});
+
+// =========== INIT ===========
+document.getElementById('home-feat').innerHTML = PRODS.slice(0,4).map(pCard).join('');
+document.getElementById('home-best').innerHTML = PRODS.slice(5,9).map(pCard).join('');
+renderCat(PRODS);
+
+// Initial url parameter checking for direct access or refresh handling
+const urlParams = new URLSearchParams(window.location.search);
+const initialPage = urlParams.get('page') || 'home';
+const initialId = urlParams.get('id');
+
+// Pehli state browser history mein register karne ke liye replaceState
+history.replaceState({ page: initialPage, pid: initialId }, "", window.location.search || "?page=home");
+nav(initialPage, initialId, false);
+</script>
+</body>
+</html>
